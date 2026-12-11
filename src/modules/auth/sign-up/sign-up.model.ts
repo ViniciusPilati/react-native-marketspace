@@ -1,5 +1,3 @@
 export function useSignUpModel() {
-    return {
-      
-    }
+	return {};
 }

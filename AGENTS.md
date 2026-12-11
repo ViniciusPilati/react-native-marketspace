@@ -15,13 +15,14 @@ Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
 ```bash
 npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
 npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
+bun run lint                # lint + format check + import order (Biome)
+bun run lint:fix            # apply Biome safe fixes and formatting
+bun run typecheck           # typecheck (tsc --noEmit)
 npx expo-doctor             # diagnose dependency and config issues
 npx expo install --fix      # fix incompatible package versions
 ```
 
-Run lint and typecheck before declaring any task done.
+Run lint and typecheck before declaring any task done. This project uses Biome, not ESLint — never run `expo lint`, it installs and configures ESLint.
 
 ## Navigation & Routing
 

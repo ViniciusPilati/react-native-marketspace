@@ -1,12 +1,12 @@
-import { Text, View } from "react-native"
-import { SignUpViewModel } from "./sign-up.view-model"
+import { Text, View } from "react-native";
+import { SignUpViewModel } from "./sign-up.view-model";
 
 export const SignUpView = () => {
-    const { methods } = SignUpViewModel()
+	const { methods } = SignUpViewModel();
 
-    return (
-        <View>
-            <Text>Sign Up</Text>
-        </View>
-    )
-}
+	return (
+		<View>
+			<Text>Sign Up</Text>
+		</View>
+	);
+};
