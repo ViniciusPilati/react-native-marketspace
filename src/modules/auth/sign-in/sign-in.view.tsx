@@ -1,12 +1,13 @@
-import { Text, View } from "react-native";
-import { SignInViewModel } from "./sign-in.view-model";
+import { Text } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useSignInViewModel } from "./sign-in.view-model";
 
 export const SignInView = () => {
-	const { methods } = SignInViewModel();
+	const { methods } = useSignInViewModel();
 
 	return (
-		<View>
+		<SafeAreaView style={{ flex: 1 }}>
 			<Text>Sign In</Text>
-		</View>
+		</SafeAreaView>
 	);
 };

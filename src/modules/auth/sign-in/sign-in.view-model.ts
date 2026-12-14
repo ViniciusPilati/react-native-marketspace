@@ -1,6 +1,6 @@
 import { useSignInModel } from "./sign-in.model";
 
-export const SignInViewModel = () => {
+export const useSignInViewModel = () => {
 	const methods = useSignInModel();
 
 	return {

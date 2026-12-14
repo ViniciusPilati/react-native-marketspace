@@ -31,7 +31,14 @@
 					"imageWidth": 76
 				}
 			],
-			"expo-status-bar"
+			"expo-status-bar",
+			[
+				"expo-secure-store",
+				{
+					"configureAndroidBackup": true,
+					"faceIDPermission": "Allow Marketspace to access your Face ID biometric data."
+				}
+			]
 		],
 		"experiments": {
 			"typedRoutes": true,
