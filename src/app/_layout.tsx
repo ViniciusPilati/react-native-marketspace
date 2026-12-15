@@ -1,3 +1,5 @@
+import "@/global.css";
+
 import { SplashScreen, Stack } from "expo-router";
 import { useEffect } from "react";
 import { AuthProvider, useAuth } from "@/contexts/auth-context";
