@@ -1,0 +1,3 @@
+[install]
+# Salva dependências com versão exata (sem ^ ou ~)
+exact = true
