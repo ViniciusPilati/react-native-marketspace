@@ -38,6 +38,13 @@
 					"configureAndroidBackup": true,
 					"faceIDPermission": "Allow Marketspace to access your Face ID biometric data."
 				}
+			],
+			[
+				"expo-image-picker",
+				{
+					"photosPermission": "O Marketspace acessa suas fotos para você escolher a imagem do perfil e dos anúncios.",
+					"microphonePermission": false
+				}
 			]
 		],
 		"experiments": {

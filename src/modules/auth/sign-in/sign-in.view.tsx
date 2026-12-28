@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { Controller } from "react-hook-form";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -84,12 +85,14 @@ export const SignInView = () => {
 			<View className="flex-1 items-center justify-center gap-4 px-12" style={{ paddingBottom: insets.bottom }}>
 				<Text className="text-sm text-gray-2">Ainda não tem acesso?</Text>
 
-				<Pressable
-					className="w-full items-center rounded-md bg-gray-5 py-3 active:opacity-80"
-					accessibilityRole="button"
-				>
-					<Text className="text-base font-bold text-gray-2">Criar uma conta</Text>
-				</Pressable>
+				<Link href="/sign-up" asChild>
+					<Pressable
+						className="w-full items-center rounded-md bg-gray-5 py-3 active:opacity-80"
+						accessibilityRole="button"
+					>
+						<Text className="text-base font-bold text-gray-2">Criar uma conta</Text>
+					</Pressable>
+				</Link>
 			</View>
 		</View>
 	);
