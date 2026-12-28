@@ -1,3 +1,4 @@
+import { Controller } from "react-hook-form";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import MarketspaceLogo from "@/assets/app-logo.svg";
@@ -5,7 +6,7 @@ import { Input } from "@/components/input";
 import { useSignInViewModel } from "./sign-in.view-model";
 
 export const SignInView = () => {
-	const { methods } = useSignInViewModel();
+	const { control, isSubmitting, submitError, handleSignIn, focusPassword } = useSignInViewModel();
 	const insets = useSafeAreaInsets();
 
 	return (
@@ -20,29 +21,62 @@ export const SignInView = () => {
 				<View className="mt-20 w-full items-center gap-4 px-12">
 					<Text className="text-gray-2 font-regular text-sm">Acesse sua conta</Text>
 
-					<Input
-						placeholder="E-mail"
-						keyboardType="email-address"
-						autoCapitalize="none"
-						autoComplete="email"
-						textContentType="emailAddress"
-						returnKeyType="next"
+					<Controller
+						control={control}
+						name="email"
+						render={({ field, fieldState }) => (
+							<Input
+								placeholder="E-mail"
+								keyboardType="email-address"
+								autoCapitalize="none"
+								autoComplete="email"
+								textContentType="emailAddress"
+								returnKeyType="next"
+								value={field.value}
+								onChangeText={field.onChange}
+								onBlur={field.onBlur}
+								ref={field.ref}
+								errorMessage={fieldState.error?.message}
+								onSubmitEditing={focusPassword}
+								submitBehavior="submit"
+							/>
+						)}
 					/>
 
-					<Input
-						placeholder="Senha"
-						secureTextEntry
-						autoCapitalize="none"
-						autoComplete="password"
-						textContentType="password"
-						returnKeyType="done"
+					<Controller
+						control={control}
+						name="password"
+						render={({ field, fieldState }) => (
+							<Input
+								placeholder="Senha"
+								secureTextEntry
+								autoCapitalize="none"
+								autoComplete="password"
+								textContentType="password"
+								returnKeyType="done"
+								value={field.value}
+								onChangeText={field.onChange}
+								onBlur={field.onBlur}
+								ref={field.ref}
+								errorMessage={fieldState.error?.message}
+								onSubmitEditing={handleSignIn}
+							/>
+						)}
 					/>
+
+					{submitError && (
+						<Text className="w-full text-sm text-red-light" accessibilityRole="alert">
+							{submitError}
+						</Text>
+					)}
 
 					<Pressable
-						className="mt-4 w-full items-center rounded-md bg-blue-light py-3 active:opacity-80"
+						className="mt-4 w-full items-center rounded-md bg-blue-light py-3 active:opacity-80 disabled:opacity-50"
 						accessibilityRole="button"
+						disabled={isSubmitting}
+						onPress={handleSignIn}
 					>
-						<Text className="text-base font-bold text-gray-7">Entrar</Text>
+						<Text className="text-base font-bold text-gray-7">{isSubmitting ? "Entrando..." : "Entrar"}</Text>
 					</Pressable>
 				</View>
 			</View>
